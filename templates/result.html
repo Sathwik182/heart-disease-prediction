@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cardiovascular Prediction - Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="card result-card">
+      <header class="card-header small">
+        <h2>Prediction Result</h2>
+      </header>
+      <div class="result-body">
+        {% if error %}
+          <p class="error">{{ prediction_text }}</p>
+        {% else %}
+          <p class="prediction">{{ prediction_text }}</p>
+          {% if probability is not none %}
+            <p class="prob">Confidence: {{ '%.2f'|format(probability*100) }}%</p>
+          {% endif %}
+        {% endif %}
+        <div class="actions">
+          <a class="btn" href="/">← Back</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

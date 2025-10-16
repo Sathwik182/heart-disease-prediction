@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IoT Based Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="card-header">
+        <div class="logo">
+          <!-- IoT icon SVG -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 6.5V8.5L21 9ZM3 9L9 8.5V6.5L3 7V9ZM12 8C13.1 8 14 8.9 14 10C14 11.1 13.1 12 12 12C10.9 12 10 11.1 10 10C10 8.9 10.9 8 12 8ZM12 14C14.21 14 16 15.79 16 18V22H8V18C8 15.79 9.79 14 12 14Z" fill="#4ade80"/>
+          </svg>
+        </div>
+        <div>
+          <h1>IoT Based Prediction</h1>
+          <p class="subtitle">Real-time sensor data analysis for health monitoring</p>
+        </div>
+        <div class="nav-actions">
+          <a href="/" class="btn ghost">← Back to Dashboard</a>
+        </div>
+      </header>
+
+      <form action="/iot-predict" method="post" class="form-grid">
+        <!-- IoT sensor inputs -->
+        <div class="col">
+          <label>Heart Rate (BPM) <input name="heart_rate" type="number" required></label>
+          <label>Blood Pressure (mmHg) <input name="blood_pressure" type="number" required></label>
+          <label>Temperature (°C) <input name="temperature" type="number" step="0.1" required></label>
+          <label>Oxygen Saturation (%) <input name="oxygen_sat" type="number" required></label>
+          <label>Activity Level (1-10) <input name="activity" type="number" min="1" max="10" required></label>
+        </div>
+
+        <div class="col">
+          <label>Sleep Quality (1-10) <input name="sleep" type="number" min="1" max="10" required></label>
+          <label>Stress Level (1-10) <input name="stress" type="number" min="1" max="10" required></label>
+          <label>Weight (kg) <input name="weight" type="number" step="0.1" required></label>
+          <label>Steps Count <input name="steps" type="number" required></label>
+          <label>Device ID <input name="device_id" type="text" required></label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">IoT Predict</button>
+          <a class="btn ghost" href="/iot">Reset</a>
+        </div>
+      </form>
+      
+      <footer class="card-footer">
+        <small>IoT sensors provide real-time health monitoring data</small>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
+

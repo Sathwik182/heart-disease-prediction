@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cardiovascular Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="card-header">
+        <div class="logo">
+          <!-- simple heart SVG -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21s-7-4.534-9-7.5C-0.5 9 5 4 12 8c7-4 12.5 1 9 5.5-2 2.966-9 7.5-9 7.5z" fill="#ff6b6b"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Cardiovascular Prediction</h1>
+          <p class="subtitle">Enter essential health parameters to generate comprehensive cardiovascular report</p>
+        </div>
+        <div class="nav-actions">
+          <a href="/" class="btn ghost">← Back to Dashboard</a>
+        </div>
+      </header>
+
+      <form action="/predict" method="post" class="form-grid">
+        <!-- Essential parameters only -->
+        <div class="col">
+          <label>Age (years) <input name="age" type="number" min="1" max="120" required placeholder="e.g., 45"></label>
+          <label>Sex <select name="sex" required>
+            <option value="">Select Gender</option>
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+          </select></label>
+          <label>Resting Blood Pressure (mmHg) <input name="trestbps" type="number" min="80" max="250" required placeholder="e.g., 120"></label>
+          <label>Cholesterol (mg/dl) <input name="chol" type="number" min="100" max="600" required placeholder="e.g., 240"></label>
+        </div>
+
+        <div class="col">
+          <label>Chest Pain Type <select name="cp" required>
+            <option value="">Select Type</option>
+            <option value="0">Typical Angina</option>
+            <option value="1">Atypical Angina</option>
+            <option value="2">Non-anginal Pain</option>
+            <option value="3">Asymptomatic</option>
+          </select></label>
+          <label>Maximum Heart Rate (bpm) <input name="thalach" type="number" min="60" max="220" required placeholder="e.g., 150"></label>
+          <label>Exercise Induced Angina <select name="exang" required>
+            <option value="">Select</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select></label>
+          <label>ST Depression <input name="oldpeak" type="number" step="0.1" min="0" max="6" required placeholder="e.g., 1.5"></label>
+        </div>
+
+        <div class="actions">
+          {% if model_status == 'loaded' %}
+          <button type="submit" class="btn primary">Generate Health Report</button>
+          {% else %}
+          <button type="button" class="btn disabled" title="Place model/heart_model.pkl to enable prediction">Generate Report (model missing)</button>
+          {% endif %}
+          <a class="btn ghost" href="/cardiovascular">Reset</a>
+        </div>
+      </form>
+      
+      <footer class="card-footer">
+        <small>Tip: model file should be placed at <code>model/heart_model.pkl</code></small>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
